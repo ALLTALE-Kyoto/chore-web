@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account{% endblock %}
+
+{% block content %}
+<section class="form-wrap">
+    <div class="section-heading">
+        <p class="eyebrow">Separate roles for parents and children</p>
+        <h1>Create an account</h1>
+        <p>Parents can start a new family and children can join with a family code.</p>
+    </div>
+    <form class="card form-card" method="post">
+        <div class="grid two">
+            <label>
+                <span>Full name</span>
+                <input type="text" name="name" required>
+            </label>
+            <label>
+                <span>Email</span>
+                <input type="email" name="email" required>
+            </label>
+        </div>
+        <div class="grid two">
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" required>
+            </label>
+            <label>
+                <span>Role</span>
+                <select name="role" required>
+                    <option value="parent">Parent</option>
+                    <option value="child">Child</option>
+                </select>
+            </label>
+        </div>
+        <label>
+            <span>Family code</span>
+            <input type="text" name="family_code" placeholder="Parents can leave blank to create one">
+        </label>
+        <button class="primary-button" type="submit">Create account</button>
+    </form>
+</section>
+{% endblock %}

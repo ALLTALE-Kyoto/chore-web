@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Assign Task{% endblock %}
+
+{% block content %}
+<section class="form-wrap">
+    <div class="section-heading">
+        <p class="eyebrow">Parent tools</p>
+        <h1>Assign a family volunteer task</h1>
+    </div>
+    <form class="card form-card" method="post">
+        <label>
+            <span>Task title</span>
+            <input type="text" name="title" placeholder="Park clean-up photo" required>
+        </label>
+        <label>
+            <span>Task details</span>
+            <textarea name="details" rows="5" placeholder="Describe what should be done and what kind of image to upload." required></textarea>
+        </label>
+        <label>
+            <span>Assign to</span>
+            <select name="assigned_to" required>
+                <option value="">Choose a child</option>
+                {% for child in children %}
+                    <option value="{{ child.id }}">{{ child.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        {% if not children %}
+            <p class="empty-state">Create a child account in the same family code before assigning tasks.</p>
+        {% endif %}
+        <button class="primary-button" type="submit" {% if not children %}disabled{% endif %}>Assign task</button>
+    </form>
+</section>
+{% endblock %}

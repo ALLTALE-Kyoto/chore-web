@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Family Members{% endblock %}
+
+{% block content %}
+<section class="section-heading">
+    <p class="eyebrow">Family roster</p>
+    <h1>Accounts in this family</h1>
+</section>
+
+<section class="grid family-grid">
+    {% for member in members %}
+        <article class="card member-card">
+            <span class="pill">{{ member.role }}</span>
+            <h2>{{ member.name }}</h2>
+            <p>{{ member.email }}</p>
+            <small>Joined {{ member.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

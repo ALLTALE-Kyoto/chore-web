@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Family Volunteer Hub{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="{{ url_for('index') }}">
+                <span class="brand-mark">FV</span>
+                <span>
+                    <strong>Family Volunteer Hub</strong>
+                    <small>Assign, submit, review</small>
+                </span>
+            </a>
+            <nav class="nav-links">
+                {% if current_user %}
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('create_submission') }}">Submit Image</a>
+                    {% if current_user.role == "parent" %}
+                        <a href="{{ url_for('create_task') }}">Assign Task</a>
+                        <a href="{{ url_for('review_queue') }}">Review</a>
+                    {% endif %}
+                    <a href="{{ url_for('family') }}">Family</a>
+                    <form action="{{ url_for('logout') }}" method="post">
+                        <button class="ghost-button" type="submit">Log out</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Log in</a>
+                    <a class="button-link" href="{{ url_for('register') }}">Create account</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <section class="flash-stack">
+                    {% for category, message in messages %}
+                        <article class="flash flash-{{ category }}">{{ message }}</article>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

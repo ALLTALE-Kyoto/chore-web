@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Family Volunteer Hub{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Built for iPhone-first family coordination</p>
+        <h1>Manage family volunteer tasks and photo proof in one place.</h1>
+        <p class="hero-text">
+            Parents can create family groups, assign tasks, and review image submissions.
+            Children can log in, see what is assigned to them, and upload images from any device.
+        </p>
+        <div class="hero-actions">
+            <a class="primary-button" href="{{ url_for('register') }}">Create a family</a>
+            <a class="secondary-button" href="{{ url_for('login') }}">Log in</a>
+        </div>
+    </div>
+    <div class="hero-panel">
+        <div class="stat-card">
+            <span>Parent accounts</span>
+            <strong>Assign volunteer work</strong>
+        </div>
+        <div class="stat-card">
+            <span>Child accounts</span>
+            <strong>Upload task photos</strong>
+        </div>
+        <div class="stat-card">
+            <span>Shared storage</span>
+            <strong>MySQL-ready + image library</strong>
+        </div>
+    </div>
+</section>
+{% endblock %}

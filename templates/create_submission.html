@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Submission{% endblock %}
+
+{% block content %}
+<section class="form-wrap">
+    <div class="section-heading">
+        <p class="eyebrow">Universal upload</p>
+        <h1>Submit an image</h1>
+        <p>All users can upload an image with or without a linked task.</p>
+    </div>
+    <form class="card form-card" method="post" enctype="multipart/form-data">
+        <label>
+            <span>Caption</span>
+            <input type="text" name="caption" placeholder="We finished our volunteer shift" required>
+        </label>
+        <label>
+            <span>Related task</span>
+            <select name="task_id">
+                <option value="">General upload</option>
+                {% for task in tasks %}
+                    <option value="{{ task.id }}" {% if selected_task_id and selected_task_id|int == task.id %}selected{% endif %}>{{ task.title }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            <span>Image</span>
+            <input type="file" name="image" accept="image/*" required>
+        </label>
+        <button class="primary-button" type="submit">Upload submission</button>
+    </form>
+</section>
+{% endblock %}

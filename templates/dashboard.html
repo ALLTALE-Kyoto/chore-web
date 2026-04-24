@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="dashboard-head">
+    <div>
+        <p class="eyebrow">{{ current_user.role|title }} dashboard</p>
+        <h1>Hello, {{ current_user.name }}</h1>
+        <p class="subtle">Family code: <strong>{{ current_user.family_code }}</strong></p>
+    </div>
+    <div class="quick-actions">
+        <a class="primary-button" href="{{ url_for('create_submission') }}">Upload image</a>
+        {% if current_user.role == "parent" %}
+            <a class="secondary-button" href="{{ url_for('create_task') }}">Assign new task</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="grid dashboard-grid">
+    <article class="card">
+        <div class="card-head">
+            <h2>Family</h2>
+            <a href="{{ url_for('family') }}">View all</a>
+        </div>
+        <div class="stack-list">
+            {% for member in family_members %}
+                <div class="list-row">
+                    <div>
+                        <strong>{{ member.name }}</strong>
+                        <p>{{ member.role|title }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </article>
+
+    <article class="card">
+        <div class="card-head">
+            <h2>{% if current_user.role == "parent" %}Assigned tasks{% else %}My tasks{% endif %}</h2>
+            {% if current_user.role == "parent" %}
+                <a href="{{ url_for('create_task') }}">New task</a>
+            {% endif %}
+        </div>
+        <div class="stack-list">
+            {% if tasks %}
+                {% for task in tasks %}
+                    <div class="list-row task-row">
+                        <div>
+                            <strong>{{ task.title }}</strong>
+                            <p>{{ task.details }}</p>
+                            {% if current_user.role == "parent" %}
+                                <small>Assigned to {{ task.assigned_child.name }}</small>
+                            {% else %}
+                                <small>From {{ task.created_by.name }}</small>
+                            {% endif %}
+                        </div>
+                        <div class="task-actions">
+                            <a class="pill-link" href="{{ url_for('task_detail', task_id=task.id) }}">Open task</a>
+                            <span class="pill">{{ task.status }}</span>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty-state">No tasks yet.</p>
+            {% endif %}
+        </div>
+    </article>
+
+    <article class="card submissions-card">
+        <div class="card-head">
+            <h2>Recent submissions</h2>
+            {% if current_user.role == "parent" %}
+                <a href="{{ url_for('review_queue') }}">Open review queue</a>
+            {% endif %}
+        </div>
+        <div class="submission-grid">
+            {% if submissions %}
+                {% for submission in submissions %}
+                    <article class="submission-tile">
+                        <img src="{{ url_for('static', filename='uploads/' ~ submission.image_path) }}" alt="Submission image">
+                        <div class="submission-copy">
+                            <strong>{{ submission.caption }}</strong>
+                            {% if current_user.role == "parent" %}
+                                <p>{{ submission.user.name }}</p>
+                            {% endif %}
+                            <small>{{ submission.task.title if submission.task else "General upload" }} · {{ submission.review_status }}</small>
+                        </div>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <p class="empty-state">No submissions yet.</p>
+            {% endif %}
+        </div>
+    </article>
+</section>
+{% endblock %}

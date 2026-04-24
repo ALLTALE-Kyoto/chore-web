@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.env
+family_tasks.db

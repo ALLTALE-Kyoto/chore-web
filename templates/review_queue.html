@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Review Queue{% endblock %}
+
+{% block content %}
+<section class="section-heading">
+    <p class="eyebrow">Parent review</p>
+    <h1>Image submissions</h1>
+</section>
+
+<section class="review-list">
+    {% if submissions %}
+        {% for submission in submissions %}
+            <article class="card review-card">
+                <img class="review-image" src="{{ url_for('static', filename='uploads/' ~ submission.image_path) }}" alt="Submission image">
+                <div class="review-copy">
+                    <div class="card-head">
+                        <div>
+                            <h2>{{ submission.caption }}</h2>
+                            <p>{{ submission.user.name }} · {{ submission.task.title if submission.task else "General upload" }}</p>
+                        </div>
+                        <span class="pill">{{ submission.review_status }}</span>
+                    </div>
+                    <form class="review-form" method="post" action="{{ url_for('update_review', submission_id=submission.id) }}">
+                        <label>
+                            <span>Status</span>
+                            <select name="review_status" required>
+                                <option value="approved" {% if submission.review_status == "approved" %}selected{% endif %}>Approved</option>
+                                <option value="needs_changes" {% if submission.review_status == "needs_changes" %}selected{% endif %}>Needs changes</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>Review notes</span>
+                            <textarea name="review_notes" rows="3" placeholder="Add feedback for the child or parent.">{{ submission.review_notes }}</textarea>
+                        </label>
+                        <button class="primary-button" type="submit">Save review</button>
+                    </form>
+                </div>
+            </article>
+        {% endfor %}
+    {% else %}
+        <article class="card">
+            <p class="empty-state">No images have been submitted yet.</p>
+        </article>
+    {% endif %}
+</section>
+{% endblock %}

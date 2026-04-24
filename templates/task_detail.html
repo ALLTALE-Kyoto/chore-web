@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Task Details{% endblock %}
+
+{% block content %}
+<section class="task-layout">
+    <article class="card task-hero">
+        <div class="card-head">
+            <div>
+                <p class="eyebrow">Task details</p>
+                <h1 class="task-title">{{ task.title }}</h1>
+            </div>
+            <span class="pill">{{ task.status }}</span>
+        </div>
+        <p class="task-description">{{ task.details }}</p>
+        <div class="task-meta-grid">
+            <div class="task-meta">
+                <span>Assigned to</span>
+                <strong>{{ task.assigned_child.name }}</strong>
+            </div>
+            <div class="task-meta">
+                <span>Created by</span>
+                <strong>{{ task.created_by.name }}</strong>
+            </div>
+            <div class="task-meta">
+                <span>Created</span>
+                <strong>{{ task.created_at.strftime('%Y-%m-%d %H:%M') }}</strong>
+            </div>
+        </div>
+        <div class="quick-actions">
+            <a class="primary-button" href="{{ url_for('create_submission', task_id=task.id) }}">Upload for this task</a>
+            <a class="secondary-button" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+        </div>
+    </article>
+
+    <article class="card">
+        <div class="card-head">
+            <h2>Linked submissions</h2>
+            <span class="subtle">{{ task.submissions|length }} uploaded</span>
+        </div>
+        {% if task.submissions %}
+            <div class="review-list">
+                {% for submission in task.submissions|sort(attribute='created_at', reverse=True) %}
+                    <article class="task-submission">
+                        <img src="{{ url_for('static', filename='uploads/' ~ submission.image_path) }}" alt="Task submission image">
+                        <div class="review-copy">
+                            <div class="card-head">
+                                <div>
+                                    <strong>{{ submission.caption }}</strong>
+                                    <p>{{ submission.user.name }} · {{ submission.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+                                </div>
+                                <span class="pill">{{ submission.review_status }}</span>
+                            </div>
+                            {% if submission.review_notes %}
+                                <p class="review-note">{{ submission.review_notes }}</p>
+                            {% endif %}
+                            {% if current_user.role == "parent" %}
+                                <form class="review-form" method="post" action="{{ url_for('update_review', submission_id=submission.id) }}">
+                                    <label>
+                                        <span>Status</span>
+                                        <select name="review_status" required>
+                                            <option value="approved" {% if submission.review_status == "approved" %}selected{% endif %}>Approved</option>
+                                            <option value="needs_changes" {% if submission.review_status == "needs_changes" %}selected{% endif %}>Needs changes</option>
+                                        </select>
+                                    </label>
+                                    <label>
+                                        <span>Review notes</span>
+                                        <textarea name="review_notes" rows="3" placeholder="Add feedback for this upload.">{{ submission.review_notes }}</textarea>
+                                    </label>
+                                    <button class="primary-button" type="submit">Save review</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-state">No one has uploaded an image for this task yet.</p>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}
